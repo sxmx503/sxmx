@@ -1,0 +1,303 @@
+
+
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b1120;
+      color: #ffffff;
+    }
+
+    .temporada-container {
+      background-color: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 1180px;
+      margin: 20px auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Banner superior */
+    .temporada-hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 45px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(15, 23, 42, 0.92) 25%, rgba(15, 23, 42, 0.45) 60%, rgba(15, 23, 42, 0.15) 100%),
+        linear-gradient(to top, #0f172a 0%, transparent 25%),
+        url('https://images.unsplash.com/photo-1605910470315-abac78c52d73?q=80&w=761&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+      background-size: cover;
+      background-position: center 20%;
+      background-repeat: no-repeat;
+      min-height: 310px;
+      width: 100%;
+    }
+
+    /* Póster lateral */
+    .temporada-poster {
+      width: 160px;
+      height: 235px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      z-index: 2;
+    }
+
+    .temporada-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Título y año */
+    .temporada-info {
+      margin-left: 32px;
+      z-index: 2;
+    }
+
+    .temporada-info h1 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .temporada-year {
+      font-size: 17px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    /* Sección de Episodios Centrada */
+    .episodios-section {
+      padding: 35px 40px 50px 40px;
+      text-align: center;
+    }
+
+    .episodios-header {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .episodios-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .episodio-card {
+      position: relative;
+      display: block;
+      width: 245px;
+      height: 140px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background-color: #1e293b;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    .episodio-card:hover {
+      transform: translateY(-5px);
+      border-color: #3b82f6;
+      box-shadow: 0 10px 22px rgba(59, 130, 246, 0.3);
+    }
+
+    .episodio-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .episodio-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .episodio-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Ventana Modal para el Iframe */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .video-modal.abierto {
+      display: flex;
+      animation: fadeInModal 0.2s ease;
+    }
+
+    .modal-contenido {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      border: 1px solid #1e293b;
+    }
+
+    .modal-barra {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #131c31;
+      border-bottom: 1px solid #1e293b;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-titulo {
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: auto;
+    }
+
+    .modal-controles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-nav-ep {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-nav-ep:hover:not(:disabled) {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .btn-nav-ep:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 600px) {
+      .modal-titulo {
+        width: 100%;
+        font-size: 14px;
+        margin-bottom: 4px;
+      }
+      .modal-controles {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    .modal-cerrar {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-cerrar:hover {
+      background: #dc2626;
+    }
+
+    .modal-iframe-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+
+    .modal-iframe-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Adaptación para celulares */
+    @media (max-width: 600px) {
+      .temporada-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+      }
+      .temporada-info {
+        margin-left: 0;
+        margin-top: 15px;
+      }
+      .temporada-info h1 {
+        justify-content: center;
+        font-size: 24px;
+      }
+      .episodios-section {
+        padding: 25px 15px;
+      }
+      .episodios-grid {
+        gap: 12px;
+      }
+      .episodio-card {
+        width: calc(50% - 6px);
+        height: 105px;
+      }
+    }
