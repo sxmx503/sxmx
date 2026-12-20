@@ -1,0 +1,254 @@
+.serie-container * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.serie-container {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 1180px;
+    margin: 20px auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Banner superior con la misma iluminación equilibrada */
+.serie-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 45px 40px;
+    background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.92) 25%, rgba(15, 23, 42, 0.45) 60%, rgba(15, 23, 42, 0.15) 100%),
+        linear-gradient(to top, #0f172a 0%, transparent 25%),
+        url('https://images.unsplash.com/photo-1605910470315-abac78c52d73?q=80&w=761&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    min-height: 310px;
+    width: 100%;
+}
+
+/* Póster lateral */
+.serie-poster {
+    position: relative;
+    width: 160px;
+    height: 235px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    display: block;
+    transition: transform 0.3s ease;
+    z-index: 2;
+}
+
+.serie-poster:hover {
+    transform: scale(1.05);
+}
+
+.serie-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Botón de Play sobre el póster */
+.play-overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.65);
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.play-overlay::after {
+    content: '';
+    border-style: solid;
+    border-width: 6px 0 6px 10px;
+    border-color: transparent transparent transparent #ffffff;
+    margin-left: 2px;
+}
+
+/* Título de la serie */
+.serie-info {
+    margin-left: 32px;
+    z-index: 2;
+}
+
+.serie-info h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* Sección de Temporadas Centrada */
+.temporadas-section {
+    padding: 40px 25px 50px 25px;
+    text-align: center;
+}
+
+.temporadas-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.temporadas-divider {
+    width: 1px;
+    height: 22px;
+    background-color: #2d3748;
+}
+
+.btn-add {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #eab308;
+    color: #eab308;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 0;
+    padding: 0 0 2px 0;
+    cursor: pointer;
+    background: transparent;
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background: rgba(234, 179, 8, 0.2);
+}
+
+/* Cuadrícula de temporadas centrada y sin aplastarse */
+.temporadas-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 22px !important;
+}
+
+.temporada-card {
+    position: relative;
+    display: block;
+    width: 200px !important;
+    height: 245px !important;
+    flex-shrink: 0 !important;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    border: 2px solid transparent;
+    background-color: #1e293b;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.temporada-card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+    box-shadow: 0 10px 22px rgba(59, 130, 246, 0.3);
+}
+
+.temporada-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.temporada-card:hover img {
+    transform: scale(1.07);
+}
+
+.temporada-badge {
+    text-transform: capitalize;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 2em 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .serie-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .serie-info {
+        margin-left: 0;
+        margin-top: 15px;
+    }
+
+    .serie-info h1 {
+        font-size: 24px;
+    }
+
+    .temporada-card {
+        width: calc(50% - 6px) !important;
+        height: 105px !important;
+    }
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 16px;
+    text-decoration: none;
+    /* Quita el subrayado típico de los enlaces */
+    border: 1px solid #007bff;
+    background-color: #007bff;
+    color: white;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* Estilo atenuado para la página actual */
+.btn.actual {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #64748b;
+    opacity: 0.7;
+    cursor: default;
+    pointer-events: none;
+    /* Evita cualquier clic */
+}
